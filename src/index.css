@@ -1,0 +1,287 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #f2f2ef;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eaeae5;
+  --border-hairline: #dfdfd9;
+  --ink-primary: #18181b;
+  --ink-secondary: #52525b;
+  --ink-muted: #71717a;
+  --accent-orange: #ea580c;
+  --accent-orange-bright: #f56224;
+  --accent-green: #15803d;
+  --accent-red: #be123c;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .font-mono-tech {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+/* ==========================================================================
+   MK-Inspired CNC Graphite Mechanical Keyboard Hardware Styling
+   Compositor-only transforms (transform/opacity/filter) for <35ms response
+   ========================================================================== */
+
+.kb-chassis {
+  --u: clamp(28px, 3.65vw, 49px);
+  --g: clamp(3px, 0.35vw, 5px);
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: calc(var(--u) * 0.42);
+  padding: 16px 18px 26px;
+  border-radius: 22px;
+  background: linear-gradient(172deg, #25262b 0%, #191a1e 55%, #131418 100%);
+  border: 1px solid #383a42;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.65),
+    0 6px 0 #0e0f12,
+    0 20px 36px -12px rgba(15, 16, 20, 0.42),
+    0 6px 14px rgba(15, 16, 20, 0.18);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.kb-chassis-tkl {
+  --u: clamp(31px, 4.4vw, 52px);
+}
+
+/* Recessed aluminum switch plate behind keycaps */
+.kb-plate {
+  display: flex;
+  flex-direction: column;
+  gap: var(--g);
+  padding: 5px;
+  border-radius: 12px;
+  background: #0d0e11;
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.85),
+    0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.kb-row {
+  display: flex;
+  gap: var(--g);
+  height: var(--u);
+}
+
+.kb-row-fn {
+  margin-bottom: calc(var(--u) * 0.28);
+}
+
+.kb-spacer {
+  flex: none;
+  width: calc(var(--u) * var(--w, 1) + var(--g) * (var(--w, 1) - 1));
+  height: var(--u);
+}
+
+.kb-numgrid {
+  display: grid;
+  grid-template-columns: repeat(4, var(--u));
+  grid-template-rows: repeat(5, var(--u));
+  gap: var(--g);
+}
+
+/* Individual Key Switch Well + Sculpted PBT Keycap */
+.kb-key {
+  --skirt-top: #26282e;
+  --skirt-bottom: #181a1f;
+  --dish-top: #32353d;
+  --dish-bottom: #292b32;
+  --cap-ink: #e4e6ec;
+  --cap-sub: #9094a2;
+
+  position: relative;
+  flex: none;
+  width: calc(var(--u) * var(--w, 1) + var(--g) * (var(--w, 1) - 1));
+  height: var(--u);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.kb-numgrid .kb-key {
+  width: 100%;
+  height: 100%;
+}
+
+/* Outer beveled PBT skirt */
+.kb-key-body {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+  width: 100%;
+  height: 100%;
+  padding: 3px 3px 5px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, var(--skirt-top) 0%, var(--skirt-bottom) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.55),
+    0 3px 0 #090a0d,
+    0 4px 6px rgba(0, 0, 0, 0.48);
+  transform: translate3d(0, 0, 0);
+  transition: transform 55ms cubic-bezier(0.22, 1, 0.36, 1), filter 75ms ease;
+  will-change: transform;
+}
+
+/* Inner concave spherical keycap dish */
+.kb-key-dish {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 5.5px;
+  background: linear-gradient(160deg, var(--dish-top) 0%, var(--dish-bottom) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow:
+    inset 0 1.5px 2px rgba(0, 0, 0, 0.25),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.05);
+  color: var(--cap-ink);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  overflow: hidden;
+}
+
+/* Modifier keycap tone (slightly deeper slate like GMK / MK78 two-tone sets) */
+.kb-key[data-kind='mod'] {
+  --skirt-top: #202228;
+  --skirt-bottom: #14161a;
+  --dish-top: #282a31;
+  --dish-bottom: #212329;
+  --cap-ink: #c5c8d3;
+  --cap-sub: #7f8494;
+}
+
+/* Signature MK-Inspired Matte Terracotta-Orange Escape Key */
+.kb-key[data-kind='accent'] {
+  --skirt-top: #b84214;
+  --skirt-bottom: #7f2908;
+  --dish-top: #d4521c;
+  --dish-bottom: #b94010;
+  --cap-ink: #ffffff;
+  --cap-sub: #ffe0d1;
+}
+
+/* Active Target Key (next key to press — high-visibility bright orange + crisp rim) */
+.kb-key[data-state='target'] {
+  --skirt-top: #ff6c1f;
+  --skirt-bottom: #c93e06;
+  --dish-top: #ff823d;
+  --dish-bottom: #f2540d;
+  --cap-ink: #ffffff;
+  --cap-sub: #fff0e6;
+}
+
+.kb-key[data-state='target'] .kb-key-body {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 3px 0 #7a2203,
+    0 0 0 2px #ffae82,
+    0 0 18px rgba(255, 108, 31, 0.55);
+}
+
+/* Correct keystroke flash */
+.kb-key[data-feedback='good'] {
+  --skirt-top: #1d7a47;
+  --skirt-bottom: #114c2b;
+  --dish-top: #269c5b;
+  --dish-bottom: #1b7945;
+  --cap-ink: #ffffff;
+  --cap-sub: #c6f6d5;
+}
+
+/* Wrong keystroke flash */
+.kb-key[data-feedback='bad'] {
+  --skirt-top: #b3233d;
+  --skirt-bottom: #741225;
+  --dish-top: #d63350;
+  --dish-bottom: #b0213b;
+  --cap-ink: #ffffff;
+  --cap-sub: #fecdd3;
+}
+
+/* Ultra-snappy physical press actuation (<25ms drop) */
+.kb-key[data-pressed='true'] .kb-key-body {
+  transform: translate3d(0, 2.5px, 0) scale(0.985);
+  transition-duration: 20ms;
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.45),
+    0 0.5px 0 #07080a,
+    0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.kb-key:hover:not([data-pressed='true']) .kb-key-body {
+  filter: brightness(1.09);
+}
+
+.kb-key:focus-visible .kb-key-body {
+  box-shadow:
+    0 0 0 2px #f56224,
+    0 3px 0 #090a0d;
+}
+
+/* Tactile Homing Bar on F, J, and Numpad 5 */
+.kb-homing-bar {
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  width: 32%;
+  max-width: 12px;
+  height: 2px;
+  transform: translateX(-50%);
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.46);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* Optional subtle finger-zone bar (only visible when Finger Guide is enabled) */
+.kb-finger-bar {
+  position: absolute;
+  bottom: 0;
+  left: 16%;
+  right: 16%;
+  height: 2.5px;
+  border-radius: 2px 2px 0 0;
+  opacity: 0.9;
+}
+
+/* Shake animation for wrong typing character */
+@keyframes kb-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+
+.animate-char-shake {
+  animation: kb-shake 140ms ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kb-key-body,
+  .animate-char-shake {
+    transition: none !important;
+    animation: none !important;
+  }
+}

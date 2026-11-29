@@ -1,0 +1,6 @@
+{
+  "name": "KeyLab Tin Học",
+  "description": "Ứng dụng luyện gõ 10 ngón và trò chơi vượt chướng ngại vật với bàn phím cơ ANSI chuẩn và âm thanh switch phản hồi tức thì.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
