@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luyện gõ 10 ngón · Tin học Thức Nguyễn Edu</title>
+<style>
+.typing {
+  max-width: 760px;
+  margin-bottom: 32px;
+  padding: clamp(16px, 4vw, 28px);
+  box-sizing: border-box;
+  scroll-margin-top: 24px;
+  background: #fff;
+  border: 1px solid #c8dbec;
+  border-radius: 22px;
+  box-shadow: 0 12px 32px #0b2a5b12;
+}
+.typing-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: 14px 24px;
+}
+.typing-heading > div { flex: 1 1 290px; }
+.typing h2 { margin: 0; font-size: clamp(24px, 4vw, 32px); line-height: 1.2; }
+.typing-heading p, .typing-hint, .typing-method p { margin: 6px 0 0; color: #294164; font-size: 14px; }
+.typing-heading label, .typing-label { display: grid; gap: 5px; font-weight: 700; font-size: 14px; }
+.typing select, .typing textarea, .typing button { font: inherit; color: #0b2a5b; }
+.typing select, .typing textarea {
+  padding: 9px 11px;
+  border: 1px solid #809fc3;
+  border-radius: 9px;
+  background: #fff;
+}
+.typing-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 15px 0;
+}
+.typing-metrics > div { padding: 9px 10px; border-radius: 10px; background: #edf5ff; }
+.typing-metrics dt { font-size: 13px; line-height: 1.25; }
+.typing-metrics dt span { display: inline-block; }
+.typing-metrics dd {
+  margin: 4px 0 0;
+  font-size: clamp(17px, 3.5vw, 23px);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.typing-prompt, .typing textarea {
+  font: 1.125rem/1.7 ui-monospace, SFMono-Regular, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+.typing-prompt {
+  margin-bottom: 12px;
+  padding: 10px 13px;
+  white-space: pre-wrap;
+  background: #f6f8fc;
+  border-radius: 10px;
+}
+.typing-correct { color: #0f6245; background: #e1f4ec; }
+.typing-error { color: #8c1727; background: #ffe0e3; text-decoration: underline; }
+.typing-current { text-decoration: underline 2px #1855bb; text-underline-offset: 4px; }
+.typing textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 6px; resize: vertical; }
+.typing textarea[readonly] { background: #f4f8ff; }
+.typing :focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
+.typing-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 15px; margin-top: 10px; }
+.typing button {
+  min-height: 42px;
+  padding: 6px 14px;
+  border: 1px solid #b7cbe3;
+  border-radius: 999px;
+  background: #f6faff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.typing button:hover { background: #e4efff; }
+.typing-actions span, .typing-method { font-size: 14px; color: #294164; }
+.typing-status { margin: 8px 0 0; color: #155940; font-weight: 700; }
+.typing-status:empty { margin: 0; }
+.typing-method { margin-top: 10px; }
+.typing-method summary { cursor: pointer; width: fit-content; }
+.typing-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+</style>
+<style>
+  body { margin: 0; min-height: 100vh; padding: clamp(16px, 5vw, 56px); box-sizing: border-box; background: #edf4ff; color: #0b2a5b; font: 16px/1.55 system-ui, sans-serif; }
+  main { max-width: 820px; margin-inline: auto; }
+  h1 { margin: 0 0 16px; font-size: clamp(28px, 5vw, 44px); line-height: 1.1; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="typing-title">Luyện gõ 10 ngón</h1>
+  <section class="typing" id="luyen-go" aria-labelledby="typing-title">
+    <noscript>Bật JavaScript để luyện gõ và xem kết quả.</noscript>
+  </section>
+</main>
+<script>
+(() => {
+  const tool = document.getElementById('luyen-go');
+  if (!tool) return;
+  tool.innerHTML = `
+  <div class="typing-heading">
+    <div>
+      <p>Đặt tay trái lên A S D F, tay phải lên J K L và phím chấm phẩy. Hai ngón cái đặt trên phím cách.</p>
+    </div>
+    <label for="typing-lesson">
+      Bài luyện
+      <select id="typing-lesson">
+        <option value="home">Hàng phím cơ sở</option>
+        <option value="words">Từ ngắn không dấu</option>
+        <option value="sentence">Câu tiếng Việt có dấu</option>
+      </select>
+    </label>
+  </div>
+  <dl class="typing-metrics">
+    <div><dt>Tốc độ <span>(từ/phút)</span></dt><dd id="typing-speed">0</dd></div>
+    <div><dt>Độ chính xác</dt><dd id="typing-accuracy">—</dd></div>
+    <div><dt>Thời gian</dt><dd id="typing-time">0 giây</dd></div>
+  </dl>
+  <div class="typing-prompt" id="typing-preview" aria-hidden="true"></div>
+  <p class="typing-sr-only" id="typing-prompt"></p>
+  <label class="typing-label" for="typing-input">Gõ lại bài mẫu</label>
+  <p class="typing-hint" id="typing-hint">Đồng hồ bắt đầu khi em gõ ký tự đầu tiên. Dùng Backspace để sửa chữ sai.</p>
+  <textarea id="typing-input" rows="2" aria-describedby="typing-hint typing-prompt" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Bắt đầu gõ ở đây"></textarea>
+  <div class="typing-actions">
+    <button type="button" id="typing-reset">Làm lại</button>
+    <span id="typing-progress"></span>
+  </div>
+  <p class="typing-status" id="typing-status" role="status"></p>
+  <details class="typing-method">
+    <summary>Cách tính kết quả</summary>
+    <p>Tốc độ lấy số ký tự đúng chia cho thời gian gõ, quy đổi 5 ký tự thành 1 từ. Độ chính xác là tỷ lệ ký tự gõ đúng trên tổng số ký tự đã gõ. Lỗi đã sửa vẫn được tính.</p>
+  </details>
+  `;
+
+  const lessons = {
+    home: 'asdf jkl; fdsa ;lkj asdf jkl; fj dk sl a;',
+    words: 'meo con nam ben cua so. em mo may va tap go moi ngay.',
+    sentence: 'Mỗi ngày, em dành vài phút luyện gõ để viết bài nhanh và chính xác hơn.'
+  };
+  const byId = id => document.getElementById('typing-' + id);
+  const lesson = byId('lesson');
+  const input = byId('input');
+  const preview = byId('preview');
+  const prompt = byId('prompt');
+  const progress = byId('progress');
+  const speed = byId('speed');
+  const accuracy = byId('accuracy');
+  const time = byId('time');
+  const status = byId('status');
+  const segmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter('vi') : null;
+
+  let sample, typed, markers, startedAt, timer;
+  let attempts, accurateAttempts, correct, composing;
+
+  function characters(text) {
+    const normalized = text.normalize('NFC');
+    return segmenter ? Array.from(segmenter.segment(normalized), part => part.segment) : Array.from(normalized);
+  }
+
+  function showMetrics(now = performance.now()) {
+    const elapsed = startedAt === null ? 0 : (now - startedAt) / 1000;
+    // Use at least one second for the speed estimate during a very short attempt.
+    const wordsPerMinute = Math.round(correct * 12 / Math.max(elapsed, 1));
+    const percent = attempts ? Math.round(accurateAttempts * 100 / attempts) + '%' : '—';
+    speed.textContent = startedAt === null ? '0' : String(wordsPerMinute);
+    accuracy.textContent = percent;
+    time.textContent = Math.floor(elapsed) + ' giây';
+  }
+
+  function showProgress() {
+    correct = 0;
+    markers.forEach((marker, index) => {
+      if (index === typed.length) marker.className = 'typing-current';
+      else if (index > typed.length) marker.className = '';
+      else if (typed[index] === sample[index]) {
+        correct++;
+        marker.className = 'typing-correct';
+      } else marker.className = 'typing-error';
+    });
+    progress.textContent = correct + ' / ' + sample.length + ' ký tự đúng';
+  }
+
+  function stopClock() {
+    clearInterval(timer);
+    timer = undefined;
+  }
+
+  function reset() {
+    stopClock();
+    const text = lessons[lesson.value];
+    sample = characters(text);
+    typed = [];
+    composing = false;
+    attempts = 0;
+    accurateAttempts = 0;
+    startedAt = null;
+    input.value = '';
+    input.readOnly = false;
+    status.textContent = '';
+    prompt.textContent = 'Bài mẫu. ' + text;
+    markers = sample.map(character => {
+      const marker = document.createElement('span');
+      marker.textContent = character;
+      return marker;
+    });
+    preview.replaceChildren(...markers);
+    showProgress();
+    showMetrics();
+  }
+
+  function countNewCharacters(next) {
+    // Compare around the caret so inserting or deleting repeated letters counts at the edited position.
+    const caret = characters(input.value.slice(0, input.selectionEnd)).length;
+    let oldEnd = typed.length;
+    let newEnd = next.length;
+    while (oldEnd > 0 && newEnd > caret && typed[oldEnd - 1] === next[newEnd - 1]) {
+      oldEnd--;
+      newEnd--;
+    }
+    let index = 0;
+    while (index < oldEnd && index < newEnd && typed[index] === next[index]) index++;
+    for (; index < newEnd; index++) {
+      attempts++;
+      if (sample[index] === next[index]) accurateAttempts++;
+    }
+  }
+
+  function scoreInput(countAttempt = true) {
+    if (input.readOnly) return;
+    const next = characters(input.value);
+    if (next.length === typed.length && next.every((character, index) => character === typed[index])) return;
+    status.textContent = '';
+    const now = performance.now();
+    if (startedAt === null && next.length) {
+      startedAt = now;
+      timer = setInterval(showMetrics, 250);
+    }
+    if (countAttempt) countNewCharacters(next);
+    typed = next;
+    showProgress();
+    showMetrics(now);
+    if (typed.length !== sample.length || correct !== sample.length) return;
+    stopClock();
+    input.readOnly = true;
+    status.textContent = 'Hoàn thành! Tốc độ ' + speed.textContent + ' từ/phút, độ chính xác ' + accuracy.textContent + '.';
+  }
+
+  function blockPaste(event) {
+    event.preventDefault();
+    if (!input.readOnly) status.textContent = 'Em hãy gõ từng ký tự để luyện tập.';
+  }
+
+  input.addEventListener('paste', blockPaste);
+  input.addEventListener('drop', blockPaste);
+  input.addEventListener('beforeinput', event => {
+    if (event.inputType.startsWith('insertFromPaste') || event.inputType === 'insertFromDrop') blockPaste(event);
+    if (event.inputType === 'insertLineBreak' || event.inputType === 'insertParagraph') event.preventDefault();
+  });
+  input.addEventListener('compositionstart', () => { composing = true; });
+  input.addEventListener('compositionend', () => {
+    composing = false;
+    scoreInput();
+  });
+  input.addEventListener('input', event => {
+    if (composing || event.isComposing) return;
+    scoreInput(event.inputType !== 'historyUndo' && event.inputType !== 'historyRedo');
+  });
+  lesson.addEventListener('change', reset);
+  byId('reset').addEventListener('click', () => {
+    reset();
+    input.focus();
+  });
+  reset();
+})();
+
+</script>
+</body>
+</html>
